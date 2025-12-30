@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Tour{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h4 class="mb-1">
+        <i class="bi bi-pencil-square"></i> Edit Tour Package
+    </h4>
+    <p class="text-muted">
+        Update tour details and image.
+    </p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-warning text-dark">
+                <h6 class="mb-0 fw-semibold">Tour Information</h6>
+            </div>
+
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+
+                    <!-- CURRENT IMAGE -->
+                    {% if tour[5] %}
+                    <div class="mb-3 text-center">
+                        <label class="form-label fw-semibold d-block">
+                            Current Image
+                        </label>
+                        <img
+                            src="{{ url_for('static', filename='uploads/' ~ tour[5]) }}"
+                            class="img-thumbnail mb-2"
+                            style="height: 160px; object-fit: cover;"
+                        >
+                    </div>
+                    {% endif %}
+
+                    <!-- NEW IMAGE -->
+                    <div class="mb-3">
+                        <label for="image" class="form-label fw-semibold">
+                            Change Image (optional)
+                        </label>
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            class="form-control"
+                            accept="image/*"
+                        >
+                        <div class="form-text">
+                            Leave empty to keep existing image.
+                        </div>
+                    </div>
+
+                    <!-- TOUR NAME -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tour Name</label>
+                        <input type="text" name="name" class="form-control"
+                               value="{{ tour[1] }}" required>
+                    </div>
+
+                    <!-- LOCATION -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Location</label>
+                        <input type="text" name="location" class="form-control"
+                               value="{{ tour[2] }}" required>
+                    </div>
+
+                    <!-- PRICE -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Price (AED)</label>
+                        <input type="number" name="price" class="form-control"
+                               value="{{ tour[3] }}" required>
+                    </div>
+
+                    <!-- DAYS -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Duration (Days)</label>
+                        <input type="number" name="days" class="form-control"
+                               value="{{ tour[4] }}" required>
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="d-flex justify-content-between">
+                        <a href="/tours" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Update Tour
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

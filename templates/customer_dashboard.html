@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+  <h4>Welcome, {{ customer[1] }}</h4>
+  <p class="text-muted">
+    Browse available tour packages and book instantly.
+  </p>
+</div>
+
+<div class="row">
+  {% for t in tours %}
+  <div class="col-md-4">
+    <div class="card shadow-sm mb-3">
+      <img src="/static/uploads/{{ t[5] }}" class="card-img-top" height="200">
+      <div class="card-body">
+        <h5>{{ t[1] }}</h5>
+        <p>{{ t[2] }}</p>
+        <p><strong>AED {{ t[3] }}</strong> | {{ t[4] }} Days</p>
+        <a href="/customer-book/{{ t[0] }}" class="btn btn-success w-100">
+          Book Now
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

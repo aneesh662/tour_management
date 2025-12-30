@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Customer{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="bi bi-pencil-square"></i> Edit Customer
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <form method="POST">
+
+                    <!-- CUSTOMER NAME -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">
+                            Customer Name
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            class="form-control"
+                            value="{{ cust[1] }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- PHONE -->
+                    <div class="mb-3">
+                        <label for="phone" class="form-label fw-semibold">
+                            Phone Number
+                        </label>
+                        <input
+                            type="text"
+                            id="phone"
+                            name="phone"
+                            class="form-control"
+                            value="{{ cust[2] }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">
+                            Email Address
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-control"
+                            value="{{ cust[3] }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="d-flex justify-content-between">
+                        <a href="/customers" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Update Customer
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

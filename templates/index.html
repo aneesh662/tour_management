@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h4 class="mb-1">
+        <i class="bi bi-speedometer2"></i> Admin Dashboard
+    </h4>
+    <p class="text-muted">
+        Manage tours, customers, and bookings from one place.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <!-- TOURS -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-briefcase-fill text-primary fs-1"></i>
+                <h5 class="mt-3">Tour Packages</h5>
+                <p class="text-muted">
+                    Add, edit, or delete tour packages.
+                </p>
+                <a href="/tours" class="btn btn-primary w-100">
+                    Manage Tours
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-people-fill text-success fs-1"></i>
+                <h5 class="mt-3">Customers</h5>
+                <p class="text-muted">
+                    View and manage customer records.
+                </p>
+                <a href="/customers" class="btn btn-success w-100">
+                    Manage Customers
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-journal-text text-warning fs-1"></i>
+                <h5 class="mt-3">Bookings</h5>
+                <p class="text-muted">
+                    Review bookings and invoices.
+                </p>
+                <a href="/bookings" class="btn btn-warning w-100">
+                    Manage Bookings
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

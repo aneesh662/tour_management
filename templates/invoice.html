@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Invoice{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Tour Booking Invoice</h5>
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Customer Name</th>
+                        <td>{{ d[0] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Phone</th>
+                        <td>{{ d[1] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ d[2] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Tour Package</th>
+                        <td>{{ d[3] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Location</th>
+                        <td>{{ d[4] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Price</th>
+                        <td><strong>AED {{ d[5] }}</strong></td>
+                    </tr>
+                    <tr>
+                        <th>Booking Date</th>
+                        <td>{{ d[6] }}</td>
+                    </tr>
+                </table>
+
+                <div class="text-end mt-3">
+                    <button onclick="window.print()" class="btn btn-primary">
+                        Print Invoice
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Accounting Report{% endblock %}
+
+{% block content %}
+
+<h4 class="mb-4">
+  <i class="bi bi-cash-coin"></i> Accounting Summary (Admin)
+</h4>
+
+<div class="row g-3 mb-4">
+
+  <div class="col-md-3">
+    <div class="card text-bg-success">
+      <div class="card-body">
+        <h6>Revenue</h6>
+        <h4>AED {{ revenue }}</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card text-bg-danger">
+      <div class="card-body">
+        <h6>Expenses</h6>
+        <h4>AED {{ expenses }}</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card text-bg-primary">
+      <div class="card-body">
+        <h6>Other Income</h6>
+        <h4>AED {{ other_income }}</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card text-bg-dark">
+      <div class="card-body">
+        <h6>Net Profit</h6>
+        <h4>AED {{ net_profit }}</h4>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="d-flex gap-2">
+  <a href="/add-expense" class="btn btn-danger">Add Expense</a>
+  <a href="/add-income" class="btn btn-success">Add Other Income</a>
+</div>
+
+{% endblock %}

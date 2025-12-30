@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Add Other Income{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="mb-4">
+    <h4 class="mb-1">
+        <i class="bi bi-cash-stack"></i> Add Other Income
+    </h4>
+    <p class="text-muted">
+        Record additional income such as commission, sponsorship, or service fees.
+    </p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white fw-semibold">
+                Income Details
+            </div>
+
+            <div class="card-body">
+                <form method="POST">
+
+                    <!-- INCOME TITLE -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Income Title
+                        </label>
+                        <input
+                            name="title"
+                            class="form-control"
+                            placeholder="e.g. Commission, Sponsorship, Service Charge"
+                            required
+                        >
+                    </div>
+
+                    <!-- AMOUNT -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Amount (AED)
+                        </label>
+                        <input
+                            name="amount"
+                            type="number"
+                            step="0.01"
+                            class="form-control"
+                            placeholder="Enter income amount"
+                            required
+                        >
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="d-flex justify-content-between">
+                        <a href="/accounting-report" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+
+                        <button class="btn btn-success">
+                            <i class="bi bi-save"></i> Save Income
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

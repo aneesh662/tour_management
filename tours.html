@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Tours <a href="/add-tour" class="btn btn-sm btn-primary">Add</a></h4>
+<table class="table bg-white">
+<tr><th>Name</th><th>Location</th><th>Price</th><th>Days</th></tr>
+{% for t in tours %}
+<tr>
+<td>{{t[1]}}</td><td>{{t[2]}}</td><td>{{t[3]}}</td><td>{{t[4]}}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
